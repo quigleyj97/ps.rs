@@ -358,7 +358,7 @@ op_fn!(op_bne, (mb, instr), {
     None
 });
 
-op_fn!(op_break, (_mb, _instr), { Some(Exception::Breakpoint) });
+op_fn!(op_break, (_mb, _instr), Some(Exception::Breakpoint));
 
 op_fn!(op_cfcz, (_mb, instr), {
     let coproc = instr.op() & 0b11;
@@ -944,7 +944,7 @@ op_fn!(op_swr, (mb, instr), {
     None
 });
 
-op_fn!(op_syscall, (_mb, _instr), { Some(Exception::Syscall) });
+op_fn!(op_syscall, (_mb, _instr), Some(Exception::Syscall));
 
 op_fn!(op_xor, (mb, instr), {
     let source = instr.rs() as usize;

@@ -114,7 +114,7 @@ impl BusDevice for Motherboard {
             // Device::Scratch => {}
             Device::MemCtrl => self.memctrl.write(local_addr, data),
             Device::SPU => {
-                debug!(target: "mb", "Attempt to write to SPU, but SPU is unimplemented: ${:08X} = 0x{:08X}", addr, data)
+                debug!(target: "mb", "Attempt to write to SPU, but SPU is unimplemented: ${:08X} = 0x{:08X}", addr, data);
             }
             Device::Expansion2 => {
                 debug!(target: "cpu", "Attempt to write to Expansion2: ${:08X} = 0x{:08X}", addr, data);
